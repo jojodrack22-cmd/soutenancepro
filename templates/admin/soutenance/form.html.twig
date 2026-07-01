@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ soutenance.id ? 'Modifier' : 'Programmer' }} une soutenance - SoutenancePro{% endblock %}
+
+{% block body %}
+<h2 class="mb-4"><i class="bi bi-easel"></i> {{ soutenance.id ? 'Modifier' : 'Programmer' }} une soutenance</h2>
+
+<div class="card shadow-sm" style="max-width: 720px;">
+    <div class="card-body">
+        {{ form_start(form) }}
+            {{ form_row(form.etudiant) }}
+            {{ form_row(form.description) }}
+            <div class="row">
+                <div class="col-md-6">{{ form_row(form.date) }}</div>
+                <div class="col-md-6">{{ form_row(form.heure) }}</div>
+            </div>
+            {{ form_row(form.salle) }}
+            <hr>
+            <p class="text-muted small mb-2">Membres du jury (trois enseignants distincts)</p>
+            {{ form_row(form.president) }}
+            {{ form_row(form.rapporteur) }}
+            {{ form_row(form.examinateur) }}
+
+            <div class="mt-3">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Enregistrer</button>
+                <a href="{{ path('admin_soutenance_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

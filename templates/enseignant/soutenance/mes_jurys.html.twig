@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes jurys - SoutenancePro{% endblock %}
+
+{% block body %}
+<h2 class="mb-4"><i class="bi bi-people-fill"></i> Mes jurys</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Salle</th>
+                    <th>Mon rôle</th>
+                    <th>Autres membres du jury</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for soutenance in soutenances %}
+                    <tr>
+                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
+                        <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
+                        <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
+                        <td>
+                            <span class="badge text-bg-primary">
+                                {% if soutenance.president == enseignant %}Président{% elseif soutenance.rapporteur == enseignant %}Rapporteur{% elseif soutenance.examinateur == enseignant %}Examinateur{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            {% for membre in soutenance.jury %}
+                                {% if membre != enseignant %}
+                                    <span class="badge text-bg-light border">{{ membre.nomComplet }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-3">Aucun jury.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

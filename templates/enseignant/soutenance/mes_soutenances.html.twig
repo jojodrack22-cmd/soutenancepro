@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes soutenances - SoutenancePro{% endblock %}
+
+{% block body %}
+<h2 class="mb-4"><i class="bi bi-easel"></i> Mes soutenances</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Filière</th>
+                    <th>Thème du mémoire</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Salle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for soutenance in soutenances %}
+                    <tr>
+                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td><span class="badge text-bg-info">{{ soutenance.etudiant.filiere }}</span></td>
+                        <td>{{ soutenance.etudiant.themeMemoire }}</td>
+                        <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
+                        <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
+                        <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-3">Aucune soutenance.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

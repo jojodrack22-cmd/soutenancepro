@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Salles - SoutenancePro{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-door-open"></i> Salles</h2>
+    <a href="{{ path('admin_salle_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Ajouter une salle</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Code</th>
+                    <th>Capacité</th>
+                    <th>Localisation</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for salle in salles %}
+                    <tr>
+                        <td><span class="badge text-bg-secondary">{{ salle.code }}</span></td>
+                        <td>{{ salle.capacite }} places</td>
+                        <td>{{ salle.localisation }}</td>
+                        <td class="text-end">
+                            <a href="{{ path('admin_salle_edit', {id: salle.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <form method="post" action="{{ path('admin_salle_delete', {id: salle.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cette salle ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-salle-' ~ salle.id) }}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">Aucune salle trouvée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

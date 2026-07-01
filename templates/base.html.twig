@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}SoutenancePro{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🎓</text></svg>">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+        {% block stylesheets %}
+        <style>
+            body { background-color: #f4f6f9; }
+            .navbar-brand { font-weight: 600; }
+            .card-stat .display-6 { font-weight: 700; }
+            main { padding-top: 1.5rem; padding-bottom: 3rem; }
+        </style>
+        {% endblock %}
+    </head>
+    <body>
+        {% if app.user %}
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="{{ path('app_home') }}"><i class="bi bi-mortarboard-fill"></i> SoutenancePro</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_etudiant_index') }}"><i class="bi bi-people"></i> Étudiants</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_enseignant_index') }}"><i class="bi bi-person-badge"></i> Enseignants</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_salle_index') }}"><i class="bi bi-door-open"></i> Salles</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_soutenance_index') }}"><i class="bi bi-easel"></i> Soutenances</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_user_index') }}"><i class="bi bi-shield-lock"></i> Utilisateurs</a></li>
+                            {% elseif is_granted('ROLE_ENSEIGNANT') %}
+                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_mes_soutenances') }}"><i class="bi bi-easel"></i> Mes soutenances</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_mes_jurys') }}"><i class="bi bi-people-fill"></i> Mes jurys</a></li>
+                            {% endif %}
+                        </ul>
+                        <span class="navbar-text text-white-50 me-3">
+                            <i class="bi bi-person-circle"></i> {{ app.user.userIdentifier }}
+                        </span>
+                        <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+                    </div>
+                </div>
+            </nav>
+        {% endif %}
+
+        <main class="container-fluid px-4">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Soutenances - SoutenancePro{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-easel"></i> Soutenances</h2>
+    <a href="{{ path('admin_soutenance_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Programmer une soutenance</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="date" name="date" value="{{ dateParam }}" class="form-control">
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i> Rechercher</button>
+    </div>
+    {% if dateParam %}
+        <div class="col-auto">
+            <a href="{{ path('admin_soutenance_index') }}" class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Réinitialiser</a>
+        </div>
+    {% endif %}
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Salle</th>
+                    <th>Président</th>
+                    <th>Rapporteur</th>
+                    <th>Examinateur</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for soutenance in soutenances %}
+                    <tr>
+                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td>{{ soutenance.description }}</td>
+                        <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
+                        <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
+                        <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
+                        <td>{{ soutenance.president.nomComplet }}</td>
+                        <td>{{ soutenance.rapporteur.nomComplet }}</td>
+                        <td>{{ soutenance.examinateur.nomComplet }}</td>
+                        <td class="text-end">
+                            <a href="{{ path('admin_soutenance_edit', {id: soutenance.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <form method="post" action="{{ path('admin_soutenance_delete', {id: soutenance.id}) }}" class="d-inline" onsubmit="return confirm('Annuler cette soutenance ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-soutenance-' ~ soutenance.id) }}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-x-circle"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="9" class="text-center text-muted py-3">Aucune soutenance trouvée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

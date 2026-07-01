@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ salle.id ? 'Modifier' : 'Ajouter' }} une salle - SoutenancePro{% endblock %}
+
+{% block body %}
+<h2 class="mb-4"><i class="bi bi-door-open"></i> {{ salle.id ? 'Modifier' : 'Ajouter' }} une salle</h2>
+
+<div class="card shadow-sm" style="max-width: 640px;">
+    <div class="card-body">
+        {{ form_start(form) }}
+            {{ form_row(form.code) }}
+            {{ form_row(form.capacite) }}
+            {{ form_row(form.localisation) }}
+
+            <div class="mt-3">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Enregistrer</button>
+                <a href="{{ path('admin_salle_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
