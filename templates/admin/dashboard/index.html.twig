@@ -1,56 +1,65 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Tableau de bord - SoutenancePro{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+{% block page_subtitle %}Vue d'ensemble de l'administration{% endblock %}
 
 {% block body %}
-<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Tableau de bord administrateur</h2>
+<div class="hero-banner animate-in">
+    <div class="hero-glow"></div>
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2>Espace administrateur</h2>
+            <p>Pilotez l'ensemble du dispositif de soutenances : étudiants, enseignants, salles et jurys, réunis dans un tableau de bord unique.</p>
+        </div>
+    </div>
+    <div class="hero-illustration d-none d-md-block">
+        {% include 'partials/_illustration_graduation.html.twig' %}
+    </div>
+</div>
 
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-lg-3">
-        <div class="card card-stat text-bg-primary shadow-sm">
-            <div class="card-body">
-                <div class="text-uppercase small">Étudiants</div>
-                <div class="display-6">{{ nbEtudiants }}</div>
-                <i class="bi bi-people position-absolute top-0 end-0 p-3" style="font-size:1.8rem; opacity:.4;"></i>
-            </div>
+        <div class="stat-card tone-primary animate-in stagger-1">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-label">Étudiants</div>
+            <div class="stat-value">{{ nbEtudiants }}</div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card card-stat text-bg-success shadow-sm">
-            <div class="card-body">
-                <div class="text-uppercase small">Enseignants</div>
-                <div class="display-6">{{ nbEnseignants }}</div>
-                <i class="bi bi-person-badge position-absolute top-0 end-0 p-3" style="font-size:1.8rem; opacity:.4;"></i>
-            </div>
+        <div class="stat-card tone-success animate-in stagger-2">
+            <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
+            <div class="stat-label">Enseignants</div>
+            <div class="stat-value">{{ nbEnseignants }}</div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card card-stat text-bg-warning shadow-sm">
-            <div class="card-body">
-                <div class="text-uppercase small">Salles</div>
-                <div class="display-6">{{ nbSalles }}</div>
-                <i class="bi bi-door-open position-absolute top-0 end-0 p-3" style="font-size:1.8rem; opacity:.4;"></i>
-            </div>
+        <div class="stat-card tone-warning animate-in stagger-3">
+            <div class="stat-icon"><i class="bi bi-door-open"></i></div>
+            <div class="stat-label">Salles</div>
+            <div class="stat-value">{{ nbSalles }}</div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card card-stat text-bg-danger shadow-sm">
-            <div class="card-body">
-                <div class="text-uppercase small">Soutenances</div>
-                <div class="display-6">{{ nbSoutenances }}</div>
-                <i class="bi bi-easel position-absolute top-0 end-0 p-3" style="font-size:1.8rem; opacity:.4;"></i>
-            </div>
+        <div class="stat-card tone-danger animate-in stagger-4">
+            <div class="stat-icon"><i class="bi bi-easel"></i></div>
+            <div class="stat-label">Soutenances</div>
+            <div class="stat-value">{{ nbSoutenances }}</div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white">
-        <i class="bi bi-calendar-event"></i> Soutenances programmées
+<div class="surface-card animate-in stagger-5">
+    <div class="form-card-header">
+        <div class="icon-badge"><i class="bi bi-calendar-event"></i></div>
+        <div>
+            <h5>Soutenances programmées</h5>
+            <p>Les huit prochaines soutenances à venir</p>
+        </div>
     </div>
-    <div class="card-body p-0">
+    <div class="p-0">
         <table class="table table-hover mb-0 align-middle">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Étudiant</th>
                     <th>Date</th>
@@ -62,14 +71,19 @@
             <tbody>
                 {% for soutenance in prochainesSoutenances|slice(0, 8) %}
                     <tr>
-                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td>
+                            <div class="name-cell">
+                                <div class="avatar-circle">{{ soutenance.etudiant.prenom|slice(0,1) }}{{ soutenance.etudiant.nom|slice(0,1) }}</div>
+                                {{ soutenance.etudiant.nomComplet }}
+                            </div>
+                        </td>
                         <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
                         <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
                         <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
                         <td>{{ soutenance.president.nomComplet }}</td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="5" class="text-center text-muted py-3">Aucune soutenance programmée.</td></tr>
+                    <tr><td colspan="5" class="p-0">{% include 'partials/_empty_state.html.twig' with {title: 'Aucune soutenance programmée', text: 'Programmez une soutenance pour la voir apparaître ici.'} %}</td></tr>
                 {% endfor %}
             </tbody>
         </table>

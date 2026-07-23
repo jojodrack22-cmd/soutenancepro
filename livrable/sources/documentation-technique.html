@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Documentation technique - SoutenancePro</title>
+<style>
+    @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        color: #1a2233;
+        font-size: 11pt;
+        line-height: 1.55;
+        margin: 0;
+    }
+    h1, h2, h3 { font-family: 'Segoe UI Semibold', 'Segoe UI', Arial, sans-serif; color: #13233c; margin: 0 0 6px; }
+    h2 { font-size: 16pt; border-bottom: 2px solid #dba838; padding-bottom: 6px; margin-bottom: 14px; }
+    h3 { font-size: 12.5pt; color: #1b3457; margin-top: 20px; margin-bottom: 8px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .section { page-break-before: always; padding-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 9.7pt; }
+    th, td { border: 1px solid #dde2ec; padding: 6px 9px; text-align: left; vertical-align: top; }
+    th { background: #13233c; color: #fff; font-weight: 600; font-size: 9.3pt; text-transform: uppercase; letter-spacing: .03em; }
+    tr:nth-child(even) td { background: #f7f9fc; }
+    code, .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.3pt; color: #1b3457; }
+    .badge { display: inline-block; background: #eef1f7; color: #3b4a63; border-radius: 4px; padding: 1px 7px; font-size: 8.6pt; font-weight: 600; }
+    .cover {
+        height: 257mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(160deg, #13233c 0%, #1b3457 55%, #2f5f96 100%);
+        color: #fff;
+        margin: -20mm -18mm -18mm -18mm;
+        padding: 0 24mm;
+    }
+    .cover .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 10pt; color: #f0c363; margin-bottom: 18px; }
+    .cover h1 { color: #fff; font-size: 30pt; margin-bottom: 10px; }
+    .cover .subtitle { font-size: 13pt; color: #cfe0f4; margin-bottom: 40px; }
+    .cover .meta { font-size: 10.5pt; color: #dbe6f5; border-top: 1px solid rgba(255,255,255,.25); padding-top: 18px; margin-top: 10px; }
+    .cover .meta div { margin-bottom: 4px; }
+    .toc { margin-top: 6px; }
+    .toc ol { list-style: none; padding-left: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 7px 0; border-bottom: 1px dotted #dde2ec; font-size: 11pt; }
+    .toc li::before { content: counter(toc) ". "; font-weight: 600; color: #1b3457; }
+    .callout {
+        background: #f4f7fc; border-left: 3px solid #2f5f96; border-radius: 4px;
+        padding: 10px 14px; margin: 12px 0; font-size: 10pt; color: #3b4a63;
+    }
+    .grid-shots { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .grid-shots figure { margin: 0; width: calc(50% - 6px); border: 1px solid #dde2ec; border-radius: 6px; overflow: hidden; break-inside: avoid; }
+    .grid-shots img { width: 100%; display: block; }
+    .grid-shots figcaption { font-size: 9.3pt; color: #5c6b83; padding: 6px 10px; background: #f7f9fc; border-top: 1px solid #dde2ec; }
+    .footer-note { font-size: 9pt; color: #8b97ac; margin-top: 24px; border-top: 1px solid #dde2ec; padding-top: 8px; }
+    .two-col { display: flex; gap: 18px; }
+    .two-col > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COUVERTURE ===================== -->
+<section class="cover">
+    <div class="kicker">Documentation technique</div>
+    <h1>SoutenancePro</h1>
+    <div class="subtitle">Gestion des soutenances de fin d'études</div>
+    <div class="meta">
+        <div>Réalisé par : LAWSON-DRACKEY Josias</div>
+        <div>Filière : Génie Logiciel (GL)</div>
+        <div>Année universitaire : 2025-2026</div>
+        <div>Examen final — IT232</div>
+    </div>
+</section>
+
+<!-- ===================== SOMMAIRE ===================== -->
+<div class="section">
+    <h2>Sommaire</h2>
+    <div class="toc">
+        <ol>
+            <li>Présentation du projet</li>
+            <li>Objectifs et périmètre fonctionnel</li>
+            <li>Architecture technique</li>
+            <li>Diagramme de classes UML</li>
+            <li>Description des entités</li>
+            <li>Description des relations</li>
+            <li>Règles de gestion</li>
+            <li>Sécurité et gestion des rôles</li>
+            <li>Captures d'écran des interfaces principales</li>
+            <li>Dépôt Git et installation</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== 1. PRESENTATION ===================== -->
+<div class="section">
+    <h2>1. Présentation du projet</h2>
+    <p>
+        SoutenancePro est une application web destinée à automatiser la gestion des soutenances de fin d'études
+        au sein d'une université. Elle centralise la gestion des étudiants, des enseignants, des salles et des
+        soutenances, et propose des tableaux de bord adaptés à chaque profil d'utilisateur.
+    </p>
+    <p>
+        L'application distingue deux profils : l'<strong>administrateur</strong>, qui dispose de tous les droits
+        de gestion, et l'<strong>enseignant</strong>, qui consulte les soutenances et les jurys auxquels il est
+        affecté.
+    </p>
+    <h3>Stack technique</h3>
+    <table>
+        <tr><th>Composant</th><th>Choix technique</th></tr>
+        <tr><td>Framework applicatif</td><td>Symfony 7.4 (PHP 8.3)</td></tr>
+        <tr><td>Persistance des données</td><td>Doctrine ORM / MySQL 8.0</td></tr>
+        <tr><td>Gestion des vues</td><td>Twig</td></tr>
+        <tr><td>Gestion des assets front-end</td><td>Symfony AssetMapper (sans étape de build npm)</td></tr>
+        <tr><td>Interface / mise en forme</td><td>Bootstrap 5 + feuille de style dédiée (design system propriétaire)</td></tr>
+        <tr><td>Authentification</td><td>Symfony Security (formulaire, rôles, contrôle d'accès par route)</td></tr>
+        <tr><td>Validation des données</td><td>Symfony Validator (contraintes sur les entités)</td></tr>
+    </table>
+</div>
+
+<!-- ===================== 2. OBJECTIFS ===================== -->
+<div class="section">
+    <h2>2. Objectifs et périmètre fonctionnel</h2>
+    <p>L'application permet de :</p>
+    <ul>
+        <li>enregistrer les étudiants et le thème de leur mémoire ;</li>
+        <li>enregistrer les enseignants et générer automatiquement leur compte de connexion ;</li>
+        <li>gérer les salles disponibles pour les soutenances ;</li>
+        <li>programmer les soutenances et constituer le jury (président, rapporteur, examinateur) ;</li>
+        <li>empêcher automatiquement les conflits de salle et de jury ;</li>
+        <li>consulter des tableaux de bord statistiques adaptés au rôle de l'utilisateur connecté.</li>
+    </ul>
+    <h3>Menu Administrateur</h3>
+    <p>Tableau de bord, Étudiants, Enseignants, Salles, Soutenances, Utilisateurs, Déconnexion.</p>
+    <h3>Menu Enseignant</h3>
+    <p>Tableau de bord, Mes soutenances, Mes jurys, Déconnexion.</p>
+</div>
+
+<!-- ===================== 3. ARCHITECTURE ===================== -->
+<div class="section">
+    <h2>3. Architecture technique</h2>
+    <p>
+        L'application suit l'architecture MVC standard de Symfony. Les couches sont organisées comme suit :
+    </p>
+    <table>
+        <tr><th>Dossier</th><th>Rôle</th></tr>
+        <tr><td class="mono">src/Entity/</td><td>Entités Doctrine : User, Etudiant, Enseignant, Salle, Soutenance</td></tr>
+        <tr><td class="mono">src/Repository/</td><td>Requêtes personnalisées (recherche, détection de conflits)</td></tr>
+        <tr><td class="mono">src/Controller/Admin/</td><td>Contrôleurs de l'espace administrateur (CRUD complets)</td></tr>
+        <tr><td class="mono">src/Controller/Enseignant/</td><td>Contrôleurs de l'espace enseignant (consultation)</td></tr>
+        <tr><td class="mono">src/Service/SoutenanceConflictChecker.php</td><td>Service métier de détection des conflits de planning</td></tr>
+        <tr><td class="mono">src/Security/LoginSuccessHandler.php</td><td>Redirection post-connexion selon le rôle de l'utilisateur</td></tr>
+        <tr><td class="mono">src/Form/</td><td>Formulaires Symfony liés aux entités</td></tr>
+        <tr><td class="mono">templates/</td><td>Vues Twig, organisées par espace (admin / enseignant / security)</td></tr>
+        <tr><td class="mono">assets/styles/app.css</td><td>Design system de l'application (palette, composants, animations)</td></tr>
+        <tr><td class="mono">migrations/</td><td>Historique des évolutions du schéma de base de données</td></tr>
+    </table>
+    <div class="callout">
+        Le contrôle d'accès est déclaratif : chaque zone de l'application (<code>/admin</code>, <code>/enseignant</code>)
+        est protégée au niveau du pare-feu Symfony (<code>security.yaml</code>), indépendamment de la logique
+        métier des contrôleurs.
+    </div>
+</div>
+
+<!-- ===================== 4. UML ===================== -->
+<div class="section">
+    <h2>4. Diagramme de classes UML</h2>
+    <p>Le schéma ci-dessous représente les cinq entités du domaine et leurs relations.</p>
+    <svg viewBox="0 0 1220 800" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; margin-top:10px;">
+        <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L9,3 z" fill="#2f5f96"/>
+            </marker>
+        </defs>
+
+        <!-- connectors (drawn first, under boxes) -->
+        <!-- User -- Enseignant -->
+        <line x1="170" y1="220" x2="170" y2="300" stroke="#2f5f96" stroke-width="1.6"/>
+        <text x="182" y="252" font-size="12" fill="#3b4a63">compte de connexion</text>
+        <text x="176" y="232" font-size="11" fill="#1b3457">1</text>
+        <text x="176" y="296" font-size="11" fill="#1b3457">0..1</text>
+
+        <!-- Enseignant -- Soutenance (jury) -->
+        <line x1="300" y1="400" x2="440" y2="400" stroke="#2f5f96" stroke-width="1.6"/>
+        <text x="308" y="392" font-size="11" fill="#1b3457">1</text>
+        <text x="410" y="392" font-size="11" fill="#1b3457">0..*</text>
+        <text x="308" y="416" font-size="12" fill="#3b4a63">président / rapporteur / examinateur</text>
+
+        <!-- Etudiant -- Soutenance -->
+        <line x1="960" y1="240" x2="750" y2="330" stroke="#2f5f96" stroke-width="1.6"/>
+        <text x="905" y="258" font-size="11" fill="#1b3457">1</text>
+        <text x="762" y="335" font-size="11" fill="#1b3457">0..1</text>
+        <text x="795" y="280" font-size="12" fill="#3b4a63">concerne</text>
+
+        <!-- Salle -- Soutenance -->
+        <line x1="920" y1="490" x2="760" y2="490" stroke="#2f5f96" stroke-width="1.6"/>
+        <text x="880" y="482" font-size="11" fill="#1b3457">1</text>
+        <text x="770" y="482" font-size="11" fill="#1b3457">0..*</text>
+        <text x="778" y="506" font-size="12" fill="#3b4a63">se déroule dans</text>
+
+        <!-- ===== User ===== -->
+        <g>
+            <rect x="40" y="40" width="260" height="180" rx="8" fill="#ffffff" stroke="#1b3457" stroke-width="1.4"/>
+            <rect x="40" y="40" width="260" height="32" rx="8" fill="#13233c"/>
+            <rect x="40" y="58" width="260" height="14" fill="#13233c"/>
+            <text x="170" y="61" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">User</text>
+            <text x="52" y="90" font-size="11" fill="#1a2233">- id : int</text>
+            <text x="52" y="107" font-size="11" fill="#1a2233">- email : string(180) [unique]</text>
+            <text x="52" y="124" font-size="11" fill="#1a2233">- roles : json</text>
+            <text x="52" y="141" font-size="11" fill="#1a2233">- password : string</text>
+            <text x="52" y="158" font-size="11" fill="#1a2233">- nom : string(100)</text>
+            <text x="52" y="175" font-size="11" fill="#1a2233">- prenom : string(100)</text>
+            <line x1="40" y1="184" x2="300" y2="184" stroke="#dde2ec"/>
+            <text x="52" y="200" font-size="10.5" fill="#3b4a63">+ getNomComplet() : string</text>
+        </g>
+
+        <!-- ===== Enseignant ===== -->
+        <g>
+            <rect x="40" y="300" width="260" height="150" rx="8" fill="#ffffff" stroke="#1b3457" stroke-width="1.4"/>
+            <rect x="40" y="300" width="260" height="32" rx="8" fill="#13233c"/>
+            <rect x="40" y="318" width="260" height="14" fill="#13233c"/>
+            <text x="170" y="321" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Enseignant</text>
+            <text x="52" y="350" font-size="11" fill="#1a2233">- id : int</text>
+            <text x="52" y="367" font-size="11" fill="#1a2233">- nom, prenom : string(100)</text>
+            <text x="52" y="384" font-size="11" fill="#1a2233">- email : string(180) [unique]</text>
+            <text x="52" y="401" font-size="11" fill="#1a2233">- specialite : string(150)</text>
+            <line x1="40" y1="410" x2="300" y2="410" stroke="#dde2ec"/>
+            <text x="52" y="426" font-size="10.5" fill="#3b4a63">+ getNomComplet() : string</text>
+        </g>
+
+        <!-- ===== Etudiant ===== -->
+        <g>
+            <rect x="920" y="40" width="260" height="200" rx="8" fill="#ffffff" stroke="#1b3457" stroke-width="1.4"/>
+            <rect x="920" y="40" width="260" height="32" rx="8" fill="#13233c"/>
+            <rect x="920" y="58" width="260" height="14" fill="#13233c"/>
+            <text x="1050" y="61" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Etudiant</text>
+            <text x="932" y="90" font-size="11" fill="#1a2233">- id : int</text>
+            <text x="932" y="107" font-size="11" fill="#1a2233">- nom, prenom : string(100)</text>
+            <text x="932" y="124" font-size="11" fill="#1a2233">- email : string(180) [unique]</text>
+            <text x="932" y="141" font-size="11" fill="#1a2233">- filiere : string(150)</text>
+            <text x="932" y="158" font-size="11" fill="#1a2233">- themeMemoire : string(255)</text>
+            <line x1="920" y1="167" x2="1180" y2="167" stroke="#dde2ec"/>
+            <text x="932" y="183" font-size="10.5" fill="#3b4a63">+ getNomComplet() : string</text>
+        </g>
+
+        <!-- ===== Salle ===== -->
+        <g>
+            <rect x="920" y="420" width="260" height="140" rx="8" fill="#ffffff" stroke="#1b3457" stroke-width="1.4"/>
+            <rect x="920" y="420" width="260" height="32" rx="8" fill="#13233c"/>
+            <rect x="920" y="438" width="260" height="14" fill="#13233c"/>
+            <text x="1050" y="441" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Salle</text>
+            <text x="932" y="470" font-size="11" fill="#1a2233">- id : int</text>
+            <text x="932" y="487" font-size="11" fill="#1a2233">- code : string(50) [unique]</text>
+            <text x="932" y="504" font-size="11" fill="#1a2233">- capacite : int (&gt; 0)</text>
+            <text x="932" y="521" font-size="11" fill="#1a2233">- localisation : string(150)</text>
+        </g>
+
+        <!-- ===== Soutenance ===== -->
+        <g>
+            <rect x="440" y="300" width="320" height="270" rx="8" fill="#ffffff" stroke="#1b3457" stroke-width="1.4"/>
+            <rect x="440" y="300" width="320" height="32" rx="8" fill="#1b3457"/>
+            <rect x="440" y="318" width="320" height="14" fill="#1b3457"/>
+            <text x="600" y="321" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Soutenance</text>
+            <text x="452" y="350" font-size="11" fill="#1a2233">- id : int</text>
+            <text x="452" y="367" font-size="11" fill="#1a2233">- description : string(255)</text>
+            <text x="452" y="384" font-size="11" fill="#1a2233">- date : date</text>
+            <text x="452" y="401" font-size="11" fill="#1a2233">- heure : time</text>
+            <line x1="440" y1="410" x2="760" y2="410" stroke="#dde2ec"/>
+            <text x="452" y="426" font-size="11" fill="#1a2233">- etudiant : Etudiant (unique)</text>
+            <text x="452" y="443" font-size="11" fill="#1a2233">- president : Enseignant</text>
+            <text x="452" y="460" font-size="11" fill="#1a2233">- rapporteur : Enseignant</text>
+            <text x="452" y="477" font-size="11" fill="#1a2233">- examinateur : Enseignant</text>
+            <text x="452" y="494" font-size="11" fill="#1a2233">- salle : Salle</text>
+            <line x1="440" y1="503" x2="760" y2="503" stroke="#dde2ec"/>
+            <text x="452" y="519" font-size="10.5" fill="#3b4a63">+ getJury() : Enseignant[]</text>
+            <text x="452" y="536" font-size="10.5" fill="#3b4a63">+ validateJuryDistinct()</text>
+            <text x="452" y="553" font-size="10.5" fill="#3b4a63">+ membreDuJury(e) : bool</text>
+        </g>
+    </svg>
+</div>
+
+<!-- ===================== 5. ENTITES ===================== -->
+<div class="section">
+    <h2>5. Description des entités</h2>
+
+    <h3>User (compte de connexion)</h3>
+    <table>
+        <tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr>
+        <tr><td>id</td><td>int</td><td>Clé primaire, auto-incrémentée</td></tr>
+        <tr><td>email</td><td>string(180)</td><td>Unique, obligatoire, format email valide — identifiant de connexion</td></tr>
+        <tr><td>roles</td><td>json</td><td><span class="badge">ROLE_ADMIN</span> ou <span class="badge">ROLE_ENSEIGNANT</span> (ROLE_USER implicite)</td></tr>
+        <tr><td>password</td><td>string</td><td>Mot de passe haché (bcrypt / auto)</td></tr>
+        <tr><td>nom, prenom</td><td>string(100)</td><td>Obligatoires</td></tr>
+    </table>
+
+    <h3>Etudiant</h3>
+    <table>
+        <tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr>
+        <tr><td>id</td><td>int</td><td>Clé primaire</td></tr>
+        <tr><td>nom, prenom</td><td>string(100)</td><td>Obligatoires</td></tr>
+        <tr><td>email</td><td>string(180)</td><td>Unique, obligatoire, format email valide</td></tr>
+        <tr><td>filiere</td><td>string(150)</td><td>Obligatoire</td></tr>
+        <tr><td>themeMemoire</td><td>string(255)</td><td>Obligatoire</td></tr>
+    </table>
+
+    <h3>Enseignant</h3>
+    <table>
+        <tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr>
+        <tr><td>id</td><td>int</td><td>Clé primaire</td></tr>
+        <tr><td>nom, prenom</td><td>string(100)</td><td>Obligatoires</td></tr>
+        <tr><td>email</td><td>string(180)</td><td>Unique, obligatoire — sert également d'identifiant de connexion</td></tr>
+        <tr><td>specialite</td><td>string(150)</td><td>Obligatoire</td></tr>
+    </table>
+
+    <h3>Salle</h3>
+    <table>
+        <tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr>
+        <tr><td>id</td><td>int</td><td>Clé primaire</td></tr>
+        <tr><td>code</td><td>string(50)</td><td>Unique, obligatoire</td></tr>
+        <tr><td>capacite</td><td>int</td><td>Obligatoire, strictement supérieure à zéro</td></tr>
+        <tr><td>localisation</td><td>string(150)</td><td>Obligatoire</td></tr>
+    </table>
+
+    <h3>Soutenance</h3>
+    <table>
+        <tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr>
+        <tr><td>id</td><td>int</td><td>Clé primaire</td></tr>
+        <tr><td>description</td><td>string(255)</td><td>Obligatoire</td></tr>
+        <tr><td>etudiant</td><td>relation vers Etudiant</td><td>Obligatoire, unique (un seul enregistrement par étudiant)</td></tr>
+        <tr><td>president, rapporteur, examinateur</td><td>relations vers Enseignant</td><td>Obligatoires, doivent être trois enseignants distincts</td></tr>
+        <tr><td>salle</td><td>relation vers Salle</td><td>Obligatoire</td></tr>
+        <tr><td>date</td><td>date</td><td>Obligatoire</td></tr>
+        <tr><td>heure</td><td>heure</td><td>Obligatoire</td></tr>
+    </table>
+</div>
+
+<!-- ===================== 6. RELATIONS ===================== -->
+<div class="section">
+    <h2>6. Description des relations</h2>
+    <table>
+        <tr><th>Relation</th><th>Cardinalité</th><th>Description</th></tr>
+        <tr>
+            <td>User &#8596; Enseignant</td>
+            <td>1 &#8596; 0..1</td>
+            <td>Un enseignant peut disposer d'un compte de connexion. La suppression du compte utilisateur ne supprime pas l'enseignant (mise à <code>NULL</code>).</td>
+        </tr>
+        <tr>
+            <td>Etudiant &#8596; Soutenance</td>
+            <td>1 &#8596; 0..1</td>
+            <td>Un étudiant possède au plus une soutenance (contrainte d'unicité en base sur la clé étrangère).</td>
+        </tr>
+        <tr>
+            <td>Enseignant &#8596; Soutenance</td>
+            <td>1 &#8596; 0..*</td>
+            <td>Un enseignant peut être affecté comme président, rapporteur ou examinateur sur plusieurs soutenances (à des créneaux différents).</td>
+        </tr>
+        <tr>
+            <td>Salle &#8596; Soutenance</td>
+            <td>1 &#8596; 0..*</td>
+            <td>Une salle peut accueillir plusieurs soutenances, à des créneaux différents.</td>
+        </tr>
+    </table>
+</div>
+
+<!-- ===================== 7. REGLES DE GESTION ===================== -->
+<div class="section">
+    <h2>7. Règles de gestion</h2>
+    <h3>Contraintes de validation</h3>
+    <ul>
+        <li>L'adresse email d'un étudiant, d'un enseignant et d'un utilisateur doit être unique et valide.</li>
+        <li>Tous les champs des formulaires sont obligatoires, sauf mention contraire.</li>
+        <li>Le code d'une salle doit être unique ; sa capacité doit être strictement supérieure à zéro.</li>
+        <li>Le président, le rapporteur et l'examinateur d'une soutenance doivent être trois enseignants distincts
+            (validation applicative dans <code class="mono">Soutenance::validateJuryDistinct()</code>).</li>
+    </ul>
+    <h3>Détection automatique des conflits</h3>
+    <p>
+        Le service <code class="mono">SoutenanceConflictChecker</code> est exécuté avant l'enregistrement de toute
+        soutenance afin d'empêcher :
+    </p>
+    <ul>
+        <li>deux soutenances programmées dans la <strong>même salle</strong> à la <strong>même date et à la même heure</strong> ;</li>
+        <li>un enseignant affecté à <strong>deux jurys différents</strong> à la <strong>même date et à la même heure</strong>.</li>
+    </ul>
+    <div class="callout">
+        En cas de conflit détecté, la soutenance n'est pas enregistrée et un message d'erreur explicite est
+        affiché à l'administrateur, précisant la salle ou l'enseignant concerné.
+    </div>
+</div>
+
+<!-- ===================== 8. SECURITE ===================== -->
+<div class="section">
+    <h2>8. Sécurité et gestion des rôles</h2>
+    <p>L'authentification est assurée par le composant Symfony Security, avec deux rôles applicatifs :</p>
+    <table>
+        <tr><th>Rôle</th><th>Accès</th></tr>
+        <tr><td><span class="badge">ROLE_ADMIN</span></td><td>Accès complet : gestion des étudiants, enseignants, salles, soutenances, utilisateurs et statistiques globales.</td></tr>
+        <tr><td><span class="badge">ROLE_ENSEIGNANT</span></td><td>Accès en consultation à ses propres soutenances et jurys.</td></tr>
+    </table>
+    <h3>Contrôle d'accès</h3>
+    <ul>
+        <li>Toute page de gestion est inaccessible à un utilisateur non connecté (redirection vers la page de connexion).</li>
+        <li>Les routes préfixées <code class="mono">/admin</code> exigent le rôle <span class="badge">ROLE_ADMIN</span>.</li>
+        <li>Les routes préfixées <code class="mono">/enseignant</code> exigent le rôle <span class="badge">ROLE_ENSEIGNANT</span>.</li>
+        <li>Les mots de passe sont hachés (jamais stockés en clair) via le hasher automatique de Symfony.</li>
+        <li>Les formulaires sensibles (connexion, déconnexion, soumissions) sont protégés contre les attaques CSRF
+            par une vérification d'origine de la requête.</li>
+    </ul>
+</div>
+
+<!-- ===================== 9. CAPTURES ===================== -->
+<div class="section">
+    <h2>9. Captures d'écran des interfaces principales</h2>
+    <p>Un aperçu complet de chaque interface, écran par écran, figure dans le Guide utilisateur associé à ce document.</p>
+    <div class="grid-shots">
+        <figure>
+            <img src="../captures/00-login.png" alt="Page de connexion">
+            <figcaption>Page de connexion</figcaption>
+        </figure>
+        <figure>
+            <img src="../captures/01-admin-dashboard.png" alt="Tableau de bord administrateur">
+            <figcaption>Tableau de bord administrateur</figcaption>
+        </figure>
+        <figure>
+            <img src="../captures/09-admin-soutenance-form.png" alt="Programmation d'une soutenance">
+            <figcaption>Programmation d'une soutenance et constitution du jury</figcaption>
+        </figure>
+        <figure>
+            <img src="../captures/12-enseignant-dashboard.png" alt="Tableau de bord enseignant">
+            <figcaption>Tableau de bord enseignant</figcaption>
+        </figure>
+    </div>
+</div>
+
+<!-- ===================== 10. GIT ===================== -->
+<div class="section">
+    <h2>10. Dépôt Git et installation</h2>
+    <p><strong>Dépôt Git :</strong> dépôt local à ce stade — lien à compléter après publication sur la plateforme
+        d'hébergement retenue (GitHub / GitLab).</p>
+    <h3>Prérequis</h3>
+    <ul>
+        <li>PHP 8.2 ou supérieur (extension <code class="mono">pdo_mysql</code>)</li>
+        <li>Composer</li>
+        <li>MySQL 8.0 (ou MariaDB compatible)</li>
+        <li>Symfony CLI (optionnel, pour le serveur de développement)</li>
+    </ul>
+    <h3>Installation résumée</h3>
+    <ol>
+        <li>Installer les dépendances : <code class="mono">composer install</code></li>
+        <li>Configurer <code class="mono">DATABASE_URL</code> dans un fichier <code class="mono">.env.local</code></li>
+        <li>Créer la base et exécuter les migrations :
+            <code class="mono">php bin/console doctrine:database:create</code> puis
+            <code class="mono">php bin/console doctrine:migrations:migrate</code></li>
+        <li>Charger les données de démonstration : <code class="mono">php bin/console doctrine:fixtures:load</code></li>
+        <li>Démarrer le serveur : <code class="mono">symfony server:start</code> ou
+            <code class="mono">php -S 127.0.0.1:8000 -t public</code></li>
+    </ol>
+    <p>Le détail complet de l'installation est disponible dans le fichier <code class="mono">README.md</code> à la racine du dépôt.</p>
+    <div class="footer-note">SoutenancePro — Documentation technique — LAWSON-DRACKEY Josias — GL 2025-2026</div>
+</div>
+
+</body>
+</html>

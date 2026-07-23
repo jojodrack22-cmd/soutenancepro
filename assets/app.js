@@ -1,10 +1,25 @@
 import './stimulus_bootstrap.js';
-/*
- * Welcome to your app's main JavaScript file!
- *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
- */
 import './styles/app.css';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.querySelector('.sidebar');
+    const backdrop = document.querySelector('.sidebar-backdrop');
+    const toggleBtn = document.querySelector('.sidebar-toggle');
+
+    const closeSidebar = () => {
+        sidebar?.classList.remove('show');
+        backdrop?.classList.remove('show');
+    };
+
+    toggleBtn?.addEventListener('click', () => {
+        sidebar?.classList.toggle('show');
+        backdrop?.classList.toggle('show');
+    });
+
+    backdrop?.addEventListener('click', closeSidebar);
+
+    document.querySelectorAll('.table tbody tr').forEach((row, index) => {
+        row.style.animationDelay = `${Math.min(index, 10) * 0.03}s`;
+        row.classList.add('animate-in');
+    });
+});

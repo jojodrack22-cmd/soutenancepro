@@ -1,14 +1,24 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Mes soutenances - SoutenancePro{% endblock %}
+{% block page_title %}Mes soutenances{% endblock %}
+{% block page_subtitle %}{{ soutenances|length }} soutenance(s){% endblock %}
 
 {% block body %}
-<h2 class="mb-4"><i class="bi bi-easel"></i> Mes soutenances</h2>
+<div class="page-header animate-in">
+    <div class="heading-group">
+        <div class="icon-badge"><i class="bi bi-easel"></i></div>
+        <div>
+            <h2>Mes soutenances</h2>
+            <div class="subtitle">Étudiants et créneaux sur lesquels vous intervenez</div>
+        </div>
+    </div>
+</div>
 
-<div class="card shadow-sm">
-    <div class="card-body p-0">
+<div class="surface-card animate-in stagger-1">
+    <div class="p-0">
         <table class="table table-hover mb-0 align-middle">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Étudiant</th>
                     <th>Filière</th>
@@ -21,7 +31,12 @@
             <tbody>
                 {% for soutenance in soutenances %}
                     <tr>
-                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td>
+                            <div class="name-cell">
+                                <div class="avatar-circle">{{ soutenance.etudiant.prenom|slice(0,1) }}{{ soutenance.etudiant.nom|slice(0,1) }}</div>
+                                {{ soutenance.etudiant.nomComplet }}
+                            </div>
+                        </td>
                         <td><span class="badge text-bg-info">{{ soutenance.etudiant.filiere }}</span></td>
                         <td>{{ soutenance.etudiant.themeMemoire }}</td>
                         <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
@@ -29,7 +44,7 @@
                         <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="6" class="text-center text-muted py-3">Aucune soutenance.</td></tr>
+                    <tr><td colspan="6" class="p-0">{% include 'partials/_empty_state.html.twig' with {title: 'Aucune soutenance', text: 'Vos soutenances programmées apparaîtront ici.'} %}</td></tr>
                 {% endfor %}
             </tbody>
         </table>

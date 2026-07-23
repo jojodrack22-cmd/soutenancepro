@@ -1,43 +1,44 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Salles - SoutenancePro{% endblock %}
+{% block page_title %}Salles{% endblock %}
+{% block page_subtitle %}{{ salles|length }} salle(s) disponible(s){% endblock %}
 
 {% block body %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2><i class="bi bi-door-open"></i> Salles</h2>
+<div class="page-header animate-in">
+    <div class="heading-group">
+        <div class="icon-badge"><i class="bi bi-door-open"></i></div>
+        <div>
+            <h2>Salles</h2>
+            <div class="subtitle">Gérez les salles disponibles pour les soutenances</div>
+        </div>
+    </div>
     <a href="{{ path('admin_salle_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Ajouter une salle</a>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-body p-0">
-        <table class="table table-hover mb-0 align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Code</th>
-                    <th>Capacité</th>
-                    <th>Localisation</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for salle in salles %}
-                    <tr>
-                        <td><span class="badge text-bg-secondary">{{ salle.code }}</span></td>
-                        <td>{{ salle.capacite }} places</td>
-                        <td>{{ salle.localisation }}</td>
-                        <td class="text-end">
-                            <a href="{{ path('admin_salle_edit', {id: salle.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                            <form method="post" action="{{ path('admin_salle_delete', {id: salle.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cette salle ?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token('delete-salle-' ~ salle.id) }}">
-                                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button>
-                            </form>
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr><td colspan="4" class="text-center text-muted py-3">Aucune salle trouvée.</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="row g-3">
+    {% for salle in salles %}
+        <div class="col-sm-6 col-lg-4 animate-in stagger-{{ loop.index <= 6 ? loop.index : 6 }}">
+            <div class="surface-card h-100 p-3">
+                <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div class="icon-badge" style="width:44px;height:44px;font-size:1.1rem;"><i class="bi bi-door-open"></i></div>
+                    <div class="text-end">
+                        <a href="{{ path('admin_salle_edit', {id: salle.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('admin_salle_delete', {id: salle.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cette salle ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-salle-' ~ salle.id) }}">
+                            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <h5 class="mb-1">Salle {{ salle.code }}</h5>
+                <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ salle.localisation }}</p>
+                <span class="badge text-bg-secondary"><i class="bi bi-people"></i> {{ salle.capacite }} places</span>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12">
+            <div class="surface-card">{% include 'partials/_empty_state.html.twig' with {title: 'Aucune salle trouvée', text: 'Ajoutez une salle pour pouvoir y programmer des soutenances.'} %}</div>
+        </div>
+    {% endfor %}
 </div>
 {% endblock %}

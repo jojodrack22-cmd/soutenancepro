@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Guide utilisateur - SoutenancePro</title>
+<style>
+    @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        color: #1a2233;
+        font-size: 11pt;
+        line-height: 1.55;
+        margin: 0;
+    }
+    h1, h2, h3 { font-family: 'Segoe UI Semibold', 'Segoe UI', Arial, sans-serif; color: #13233c; margin: 0 0 6px; }
+    h2 { font-size: 16pt; border-bottom: 2px solid #dba838; padding-bottom: 6px; margin-bottom: 14px; }
+    h3 { font-size: 12.5pt; color: #1b3457; margin-top: 22px; margin-bottom: 8px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    .section { page-break-before: always; padding-top: 4px; }
+    code, .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.3pt; color: #1b3457; }
+    .badge { display: inline-block; background: #eef1f7; color: #3b4a63; border-radius: 4px; padding: 1px 7px; font-size: 8.6pt; font-weight: 600; }
+    .cover {
+        height: 257mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(160deg, #13233c 0%, #1b3457 55%, #2f5f96 100%);
+        color: #fff;
+        margin: -20mm -18mm -18mm -18mm;
+        padding: 0 24mm;
+    }
+    .cover .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 10pt; color: #f0c363; margin-bottom: 18px; }
+    .cover h1 { color: #fff; font-size: 30pt; margin-bottom: 10px; }
+    .cover .subtitle { font-size: 13pt; color: #cfe0f4; margin-bottom: 40px; }
+    .cover .meta { font-size: 10.5pt; color: #dbe6f5; border-top: 1px solid rgba(255,255,255,.25); padding-top: 18px; margin-top: 10px; }
+    .cover .meta div { margin-bottom: 4px; }
+    .toc ol { list-style: none; padding-left: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; padding: 7px 0; border-bottom: 1px dotted #dde2ec; font-size: 11pt; }
+    .toc li::before { content: counter(toc) ". "; font-weight: 600; color: #1b3457; }
+    .callout {
+        background: #f4f7fc; border-left: 3px solid #2f5f96; border-radius: 4px;
+        padding: 10px 14px; margin: 12px 0; font-size: 10pt; color: #3b4a63;
+    }
+    .warn {
+        background: #fdf3e7; border-left: 3px solid #dba838; border-radius: 4px;
+        padding: 10px 14px; margin: 12px 0; font-size: 10pt; color: #6b4f14;
+    }
+    .step-block { margin-bottom: 22px; break-inside: avoid; }
+    .shot { border: 1px solid #dde2ec; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
+    .shot img { width: 100%; display: block; }
+    .shot-caption { font-size: 9.3pt; color: #5c6b83; padding: 6px 10px; background: #f7f9fc; border-top: 1px solid #dde2ec; }
+    .footer-note { font-size: 9pt; color: #8b97ac; margin-top: 24px; border-top: 1px solid #dde2ec; padding-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 9.7pt; }
+    th, td { border: 1px solid #dde2ec; padding: 6px 9px; text-align: left; }
+    th { background: #13233c; color: #fff; font-weight: 600; font-size: 9.3pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COUVERTURE ===================== -->
+<section class="cover">
+    <div class="kicker">Guide utilisateur</div>
+    <h1>SoutenancePro</h1>
+    <div class="subtitle">Gestion des soutenances de fin d'études</div>
+    <div class="meta">
+        <div>Réalisé par : LAWSON-DRACKEY Josias</div>
+        <div>Filière : Génie Logiciel (GL)</div>
+        <div>Année universitaire : 2025-2026</div>
+        <div>Examen final — IT232</div>
+    </div>
+</section>
+
+<!-- ===================== SOMMAIRE ===================== -->
+<div class="section">
+    <h2>Sommaire</h2>
+    <div class="toc">
+        <ol>
+            <li>Introduction</li>
+            <li>Procédure de connexion</li>
+            <li>Espace administrateur</li>
+            <li>Espace enseignant</li>
+            <li>Déconnexion</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== 1. INTRODUCTION ===================== -->
+<div class="section">
+    <h2>1. Introduction</h2>
+    <p>
+        Ce guide décrit, écran par écran, l'utilisation de l'application SoutenancePro. Il s'adresse à deux
+        profils d'utilisateurs :
+    </p>
+    <ul>
+        <li><strong>L'administrateur</strong>, qui gère l'ensemble des données : étudiants, enseignants, salles,
+            soutenances et comptes utilisateurs.</li>
+        <li><strong>L'enseignant</strong>, qui consulte ses soutenances programmées et les jurys auxquels il
+            participe.</li>
+    </ul>
+    <p>Chaque section de ce guide correspond à un écran de l'application et détaille les actions possibles.</p>
+</div>
+
+<!-- ===================== 2. CONNEXION ===================== -->
+<div class="section">
+    <h2>2. Procédure de connexion</h2>
+    <div class="step-block">
+        <ol>
+            <li>Ouvrir l'application dans un navigateur.</li>
+            <li>Saisir l'adresse email associée au compte dans le champ <strong>Adresse email</strong>.</li>
+            <li>Saisir le mot de passe dans le champ <strong>Mot de passe</strong>.</li>
+            <li>Cliquer sur le bouton <strong>Se connecter</strong>.</li>
+        </ol>
+        <p>L'application redirige automatiquement l'utilisateur vers le tableau de bord correspondant à son rôle
+            (administrateur ou enseignant).</p>
+        <div class="shot">
+            <img src="../captures/00-login.png" alt="Page de connexion">
+            <div class="shot-caption">Écran de connexion</div>
+        </div>
+        <div class="warn">
+            En cas d'identifiants incorrects, un message d'erreur s'affiche au-dessus du formulaire et la
+            connexion est refusée.
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 3. ESPACE ADMIN ===================== -->
+<div class="section">
+    <h2>3. Espace administrateur</h2>
+    <p>Après connexion avec un compte administrateur, l'utilisateur accède au menu latéral complet :
+        Tableau de bord, Étudiants, Enseignants, Salles, Soutenances et Utilisateurs.</p>
+
+    <h3>3.1 Tableau de bord</h3>
+    <div class="step-block">
+        <p>Le tableau de bord affiche une vue d'ensemble : nombre total d'étudiants, d'enseignants, de salles et
+            de soutenances, ainsi que les prochaines soutenances programmées.</p>
+        <div class="shot">
+            <img src="../captures/01-admin-dashboard.png" alt="Tableau de bord administrateur">
+            <div class="shot-caption">Tableau de bord administrateur</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3.2 Gérer les étudiants</h3>
+    <div class="step-block">
+        <p>Le menu <strong>Étudiants</strong> affiche la liste de tous les étudiants enregistrés, avec un champ de
+            recherche par nom ou prénom.</p>
+        <ul>
+            <li>Pour <strong>rechercher</strong> un étudiant, saisir un nom ou prénom puis cliquer sur Rechercher.</li>
+            <li>Pour <strong>modifier</strong> un étudiant, cliquer sur l'icône crayon de la ligne concernée.</li>
+            <li>Pour <strong>supprimer</strong> un étudiant, cliquer sur l'icône corbeille puis confirmer.</li>
+        </ul>
+        <div class="shot">
+            <img src="../captures/02-admin-etudiants-liste.png" alt="Liste des étudiants">
+            <div class="shot-caption">Liste des étudiants</div>
+        </div>
+    </div>
+    <div class="step-block">
+        <p>Pour <strong>ajouter un étudiant</strong>, cliquer sur le bouton <strong>Ajouter un étudiant</strong>,
+            renseigner le nom, le prénom, l'email, la filière et le thème du mémoire, puis cliquer sur
+            <strong>Enregistrer</strong>.</p>
+        <div class="shot">
+            <img src="../captures/03-admin-etudiant-form.png" alt="Formulaire étudiant">
+            <div class="shot-caption">Formulaire d'ajout / modification d'un étudiant</div>
+        </div>
+        <div class="callout">L'adresse email doit être unique et valide ; tous les champs sont obligatoires.</div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3.3 Gérer les enseignants</h3>
+    <div class="step-block">
+        <p>Le menu <strong>Enseignants</strong> liste les enseignants ainsi que l'email utilisé pour leur compte
+            de connexion.</p>
+        <div class="shot">
+            <img src="../captures/04-admin-enseignants-liste.png" alt="Liste des enseignants">
+            <div class="shot-caption">Liste des enseignants</div>
+        </div>
+    </div>
+    <div class="step-block">
+        <p>L'ajout d'un enseignant crée automatiquement son compte de connexion : renseigner le nom, le prénom,
+            l'email, la spécialité et le mot de passe initial, puis <strong>Enregistrer</strong>.</p>
+        <div class="shot">
+            <img src="../captures/05-admin-enseignant-form.png" alt="Formulaire enseignant">
+            <div class="shot-caption">Formulaire d'ajout / modification d'un enseignant</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3.4 Gérer les salles</h3>
+    <div class="step-block">
+        <p>Le menu <strong>Salles</strong> présente chaque salle sous forme de fiche : code, localisation et
+            capacité d'accueil.</p>
+        <div class="shot">
+            <img src="../captures/06-admin-salles-liste.png" alt="Liste des salles">
+            <div class="shot-caption">Liste des salles</div>
+        </div>
+    </div>
+    <div class="step-block">
+        <p>Pour ajouter une salle, renseigner un code unique, la capacité (supérieure à zéro) et la localisation.</p>
+        <div class="shot">
+            <img src="../captures/07-admin-salle-form.png" alt="Formulaire salle">
+            <div class="shot-caption">Formulaire d'ajout / modification d'une salle</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3.5 Programmer une soutenance</h3>
+    <div class="step-block">
+        <p>Le menu <strong>Soutenances</strong> liste toutes les soutenances programmées, avec une recherche par
+            date et le détail du jury (président, rapporteur, examinateur) pour chacune.</p>
+        <div class="shot">
+            <img src="../captures/08-admin-soutenances-liste.png" alt="Liste des soutenances">
+            <div class="shot-caption">Liste des soutenances</div>
+        </div>
+    </div>
+    <div class="step-block">
+        <p>Pour programmer une soutenance :</p>
+        <ol>
+            <li>Sélectionner l'étudiant concerné (un étudiant ne peut avoir qu'une seule soutenance).</li>
+            <li>Renseigner la description, la date et l'heure.</li>
+            <li>Choisir la salle.</li>
+            <li>Désigner le président, le rapporteur et l'examinateur — trois enseignants distincts.</li>
+            <li>Cliquer sur <strong>Enregistrer</strong>.</li>
+        </ol>
+        <div class="shot">
+            <img src="../captures/09-admin-soutenance-form.png" alt="Formulaire soutenance">
+            <div class="shot-caption">Formulaire de programmation d'une soutenance</div>
+        </div>
+        <div class="warn">
+            L'application refuse automatiquement l'enregistrement si la salle est déjà occupée à ce créneau, ou si
+            un des enseignants désignés participe déjà à un autre jury à la même date et à la même heure.
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3.6 Gérer les utilisateurs</h3>
+    <div class="step-block">
+        <p>Le menu <strong>Utilisateurs</strong> liste les comptes de connexion et leurs rôles
+            (<span class="badge">ROLE_ADMIN</span> ou <span class="badge">ROLE_ENSEIGNANT</span>).</p>
+        <div class="shot">
+            <img src="../captures/10-admin-utilisateurs-liste.png" alt="Liste des utilisateurs">
+            <div class="shot-caption">Liste des utilisateurs</div>
+        </div>
+    </div>
+    <div class="step-block">
+        <p>L'ajout d'un utilisateur nécessite un nom, un prénom, un email unique, un ou plusieurs rôles et un mot
+            de passe initial.</p>
+        <div class="shot">
+            <img src="../captures/11-admin-utilisateur-form.png" alt="Formulaire utilisateur">
+            <div class="shot-caption">Formulaire d'ajout / modification d'un utilisateur</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 4. ESPACE ENSEIGNANT ===================== -->
+<div class="section">
+    <h2>4. Espace enseignant</h2>
+    <p>Après connexion avec un compte enseignant, l'utilisateur accède à un menu restreint à la consultation :
+        Tableau de bord, Mes soutenances, Mes jurys.</p>
+
+    <h3>4.1 Tableau de bord</h3>
+    <div class="step-block">
+        <p>Le tableau de bord de l'enseignant indique le nombre de soutenances auxquelles il participe et la
+            liste des prochaines soutenances programmées.</p>
+        <div class="shot">
+            <img src="../captures/12-enseignant-dashboard.png" alt="Tableau de bord enseignant">
+            <div class="shot-caption">Tableau de bord enseignant</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>4.2 Mes soutenances</h3>
+    <div class="step-block">
+        <p>Cet écran liste les soutenances des étudiants sur lesquelles l'enseignant intervient, avec la filière
+            et le thème de mémoire de chaque étudiant.</p>
+        <div class="shot">
+            <img src="../captures/13-enseignant-mes-soutenances.png" alt="Mes soutenances">
+            <div class="shot-caption">Mes soutenances</div>
+        </div>
+    </div>
+
+    <h3>4.3 Mes jurys</h3>
+    <div class="step-block">
+        <p>Cet écran précise, pour chaque soutenance, le rôle occupé par l'enseignant dans le jury (président,
+            rapporteur ou examinateur) ainsi que les autres membres du jury.</p>
+        <div class="shot">
+            <img src="../captures/14-enseignant-mes-jurys.png" alt="Mes jurys">
+            <div class="shot-caption">Mes jurys</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 5. DECONNEXION ===================== -->
+<div class="section">
+    <h2>5. Déconnexion</h2>
+    <p>
+        Quel que soit le profil, un clic sur <strong>Déconnexion</strong> — accessible depuis le bas du menu
+        latéral ou le menu déroulant du profil en haut à droite — met fin à la session et ramène l'utilisateur à
+        la page de connexion.
+    </p>
+    <div class="footer-note">SoutenancePro — Guide utilisateur — LAWSON-DRACKEY Josias — GL 2025-2026</div>
+</div>
+
+</body>
+</html>

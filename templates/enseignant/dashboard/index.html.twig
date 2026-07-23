@@ -1,29 +1,44 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Tableau de bord - SoutenancePro{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+{% block page_subtitle %}Votre espace enseignant{% endblock %}
 
 {% block body %}
-<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Bonjour {{ enseignant ? enseignant.nomComplet : app.user.userIdentifier }}</h2>
+<div class="hero-banner animate-in">
+    <div class="hero-glow"></div>
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2>Espace enseignant</h2>
+            <p>Consultez vos soutenances programmées ainsi que les jurys auxquels vous participez.</p>
+        </div>
+    </div>
+    <div class="hero-illustration d-none d-md-block">
+        {% include 'partials/_illustration_graduation.html.twig' %}
+    </div>
+</div>
 
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-lg-4">
-        <div class="card card-stat text-bg-primary shadow-sm">
-            <div class="card-body">
-                <div class="text-uppercase small">Mes soutenances</div>
-                <div class="display-6">{{ nbSoutenances }}</div>
-                <i class="bi bi-easel position-absolute top-0 end-0 p-3" style="font-size:1.8rem; opacity:.4;"></i>
-            </div>
+        <div class="stat-card tone-primary animate-in stagger-1">
+            <div class="stat-icon"><i class="bi bi-easel"></i></div>
+            <div class="stat-label">Mes soutenances</div>
+            <div class="stat-value">{{ nbSoutenances }}</div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white">
-        <i class="bi bi-calendar-event"></i> Mes soutenances programmées
+<div class="surface-card animate-in stagger-2">
+    <div class="form-card-header">
+        <div class="icon-badge"><i class="bi bi-calendar-event"></i></div>
+        <div>
+            <h5>Mes soutenances programmées</h5>
+            <p>Étudiants et jurys sur lesquels vous intervenez</p>
+        </div>
     </div>
-    <div class="card-body p-0">
+    <div class="p-0">
         <table class="table table-hover mb-0 align-middle">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Étudiant</th>
                     <th>Date</th>
@@ -35,16 +50,23 @@
             <tbody>
                 {% for soutenance in soutenances %}
                     <tr>
-                        <td>{{ soutenance.etudiant.nomComplet }}</td>
+                        <td>
+                            <div class="name-cell">
+                                <div class="avatar-circle">{{ soutenance.etudiant.prenom|slice(0,1) }}{{ soutenance.etudiant.nom|slice(0,1) }}</div>
+                                {{ soutenance.etudiant.nomComplet }}
+                            </div>
+                        </td>
                         <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
                         <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
                         <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
                         <td>
-                            {% if soutenance.president == enseignant %}Président{% elseif soutenance.rapporteur == enseignant %}Rapporteur{% elseif soutenance.examinateur == enseignant %}Examinateur{% endif %}
+                            <span class="badge text-bg-primary">
+                                {% if soutenance.president == enseignant %}Président{% elseif soutenance.rapporteur == enseignant %}Rapporteur{% elseif soutenance.examinateur == enseignant %}Examinateur{% endif %}
+                            </span>
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="5" class="text-center text-muted py-3">Aucune soutenance programmée.</td></tr>
+                    <tr><td colspan="5" class="p-0">{% include 'partials/_empty_state.html.twig' with {title: 'Aucune soutenance programmée', text: 'Vos prochaines soutenances apparaîtront ici.'} %}</td></tr>
                 {% endfor %}
             </tbody>
         </table>

@@ -7,59 +7,103 @@
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🎓</text></svg>">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-        {% block stylesheets %}
-        <style>
-            body { background-color: #f4f6f9; }
-            .navbar-brand { font-weight: 600; }
-            .card-stat .display-6 { font-weight: 700; }
-            main { padding-top: 1.5rem; padding-bottom: 3rem; }
-        </style>
-        {% endblock %}
+        {{ importmap('app') }}
+        {% block stylesheets %}{% endblock %}
     </head>
     <body>
         {% if app.user %}
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="{{ path('app_home') }}"><i class="bi bi-mortarboard-fill"></i> SoutenancePro</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navMenu">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            {% if is_granted('ROLE_ADMIN') %}
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_etudiant_index') }}"><i class="bi bi-people"></i> Étudiants</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_enseignant_index') }}"><i class="bi bi-person-badge"></i> Enseignants</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_salle_index') }}"><i class="bi bi-door-open"></i> Salles</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_soutenance_index') }}"><i class="bi bi-easel"></i> Soutenances</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('admin_user_index') }}"><i class="bi bi-shield-lock"></i> Utilisateurs</a></li>
-                            {% elseif is_granted('ROLE_ENSEIGNANT') %}
-                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_mes_soutenances') }}"><i class="bi bi-easel"></i> Mes soutenances</a></li>
-                                <li class="nav-item"><a class="nav-link" href="{{ path('enseignant_mes_jurys') }}"><i class="bi bi-people-fill"></i> Mes jurys</a></li>
-                            {% endif %}
-                        </ul>
-                        <span class="navbar-text text-white-50 me-3">
-                            <i class="bi bi-person-circle"></i> {{ app.user.userIdentifier }}
-                        </span>
-                        <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+            {% set current_route = app.request.attributes.get('_route') %}
+            <div class="app-shell">
+                <div class="sidebar-backdrop"></div>
+                <aside class="sidebar">
+                    <div class="sidebar-brand">
+                        <div class="brand-mark">🎓</div>
+                        <div class="brand-text">
+                            <strong>SoutenancePro</strong>
+                            <span>Gestion des soutenances</span>
+                        </div>
                     </div>
-                </div>
-            </nav>
-        {% endif %}
+                    <div class="sidebar-divider"></div>
 
-        <main class="container-fluid px-4">
+                    <nav class="sidebar-nav">
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <div class="sidebar-section-label">Administration</div>
+                            <a class="nav-link {{ current_route == 'admin_dashboard' ? 'active' : '' }}" href="{{ path('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+                            <a class="nav-link {{ current_route starts with 'admin_etudiant' ? 'active' : '' }}" href="{{ path('admin_etudiant_index') }}"><i class="bi bi-people"></i> Étudiants</a>
+                            <a class="nav-link {{ current_route starts with 'admin_enseignant' ? 'active' : '' }}" href="{{ path('admin_enseignant_index') }}"><i class="bi bi-person-badge"></i> Enseignants</a>
+                            <a class="nav-link {{ current_route starts with 'admin_salle' ? 'active' : '' }}" href="{{ path('admin_salle_index') }}"><i class="bi bi-door-open"></i> Salles</a>
+                            <a class="nav-link {{ current_route starts with 'admin_soutenance' ? 'active' : '' }}" href="{{ path('admin_soutenance_index') }}"><i class="bi bi-easel"></i> Soutenances</a>
+                            <a class="nav-link {{ current_route starts with 'admin_user' ? 'active' : '' }}" href="{{ path('admin_user_index') }}"><i class="bi bi-shield-lock"></i> Utilisateurs</a>
+                        {% elseif is_granted('ROLE_ENSEIGNANT') %}
+                            <div class="sidebar-section-label">Espace enseignant</div>
+                            <a class="nav-link {{ current_route == 'enseignant_dashboard' ? 'active' : '' }}" href="{{ path('enseignant_dashboard') }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+                            <a class="nav-link {{ current_route == 'enseignant_mes_soutenances' ? 'active' : '' }}" href="{{ path('enseignant_mes_soutenances') }}"><i class="bi bi-easel"></i> Mes soutenances</a>
+                            <a class="nav-link {{ current_route == 'enseignant_mes_jurys' ? 'active' : '' }}" href="{{ path('enseignant_mes_jurys') }}"><i class="bi bi-people-fill"></i> Mes jurys</a>
+                        {% endif %}
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <div class="sidebar-user">
+                            <div class="avatar-circle">{{ app.user.prenom|slice(0,1) }}{{ app.user.nom|slice(0,1) }}</div>
+                            <div class="user-meta">
+                                <strong>{{ app.user.nomComplet }}</strong>
+                                <span>{{ is_granted('ROLE_ADMIN') ? 'Administrateur' : 'Enseignant' }}</span>
+                            </div>
+                            <a href="{{ path('app_logout') }}" class="logout-btn" title="Déconnexion"><i class="bi bi-box-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="main-wrapper">
+                    <header class="topbar">
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="sidebar-toggle" type="button" aria-label="Ouvrir le menu"><i class="bi bi-list"></i></button>
+                            <div class="topbar-title">
+                                {% block page_title %}SoutenancePro{% endblock %}
+                                <small>{% block page_subtitle %}{% endblock %}</small>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="topbar-user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="text-end d-none d-sm-block">
+                                    <div class="user-name">{{ app.user.nomComplet }}</div>
+                                    <div class="user-role">{{ is_granted('ROLE_ADMIN') ? 'Administrateur' : 'Enseignant' }}</div>
+                                </div>
+                                <div class="avatar-circle">{{ app.user.prenom|slice(0,1) }}{{ app.user.nom|slice(0,1) }}</div>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                <li><span class="dropdown-item-text text-muted small">{{ app.user.email }}</span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li>
+                            </ul>
+                        </div>
+                    </header>
+
+                    <main class="page-content">
+                        {% for label, messages in app.flashes %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+
+                        {% block body %}{% endblock %}
+                    </main>
+                </div>
+            </div>
+        {% else %}
             {% for label, messages in app.flashes %}
                 {% for message in messages %}
-                    <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                    <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show m-3" role="alert">
                         {{ message }}
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 {% endfor %}
             {% endfor %}
-
-            {% block body %}{% endblock %}
-        </main>
+            {% block body_guest %}{% endblock %}
+        {% endif %}
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         {% block javascripts %}{% endblock %}

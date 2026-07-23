@@ -1,31 +1,36 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Soutenances - SoutenancePro{% endblock %}
+{% block page_title %}Soutenances{% endblock %}
+{% block page_subtitle %}{{ soutenances|length }} soutenance(s) programmée(s){% endblock %}
 
 {% block body %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2><i class="bi bi-easel"></i> Soutenances</h2>
+<div class="page-header animate-in">
+    <div class="heading-group">
+        <div class="icon-badge"><i class="bi bi-easel"></i></div>
+        <div>
+            <h2>Soutenances</h2>
+            <div class="subtitle">Planifiez et suivez les soutenances de fin d'études</div>
+        </div>
+    </div>
     <a href="{{ path('admin_soutenance_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Programmer une soutenance</a>
 </div>
 
-<form method="get" class="row g-2 mb-3">
-    <div class="col-auto">
-        <input type="date" name="date" value="{{ dateParam }}" class="form-control">
+<form method="get" class="filter-bar d-flex gap-2 animate-in stagger-1">
+    <div class="input-group" style="max-width: 260px;">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar3 text-muted"></i></span>
+        <input type="date" name="date" value="{{ dateParam }}" class="form-control border-start-0">
     </div>
-    <div class="col-auto">
-        <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i> Rechercher</button>
-    </div>
+    <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
     {% if dateParam %}
-        <div class="col-auto">
-            <a href="{{ path('admin_soutenance_index') }}" class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Réinitialiser</a>
-        </div>
+        <a href="{{ path('admin_soutenance_index') }}" class="btn btn-outline-danger"><i class="bi bi-x-lg"></i></a>
     {% endif %}
 </form>
 
-<div class="card shadow-sm">
-    <div class="card-body p-0">
+<div class="surface-card animate-in stagger-2">
+    <div class="p-0" style="overflow-x:auto;">
         <table class="table table-hover mb-0 align-middle">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Étudiant</th>
                     <th>Description</th>
@@ -41,8 +46,13 @@
             <tbody>
                 {% for soutenance in soutenances %}
                     <tr>
-                        <td>{{ soutenance.etudiant.nomComplet }}</td>
-                        <td>{{ soutenance.description }}</td>
+                        <td>
+                            <div class="name-cell">
+                                <div class="avatar-circle">{{ soutenance.etudiant.prenom|slice(0,1) }}{{ soutenance.etudiant.nom|slice(0,1) }}</div>
+                                {{ soutenance.etudiant.nomComplet }}
+                            </div>
+                        </td>
+                        <td class="text-muted small">{{ soutenance.description }}</td>
                         <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
                         <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
                         <td><span class="badge text-bg-secondary">{{ soutenance.salle.code }}</span></td>
@@ -58,7 +68,7 @@
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="9" class="text-center text-muted py-3">Aucune soutenance trouvée.</td></tr>
+                    <tr><td colspan="9" class="p-0">{% include 'partials/_empty_state.html.twig' with {title: 'Aucune soutenance trouvée', text: 'Programmez une soutenance ou modifiez votre recherche.'} %}</td></tr>
                 {% endfor %}
             </tbody>
         </table>
