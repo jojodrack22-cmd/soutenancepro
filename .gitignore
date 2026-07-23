@@ -1,5 +1,6 @@
 
 /.claude/
+/claude.md
 
 ###> symfony/framework-bundle ###
 /.env.local
